@@ -3,9 +3,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
+const { leerApp } = require('./cargar-app.cjs');
 
 const root = path.resolve(__dirname, '..');
-const appSource = fs.readFileSync(process.env.QUIMIK_APP_PATH || path.join(root, 'app.js'), 'utf8');
+const appSource = process.env.QUIMIK_APP_PATH ? fs.readFileSync(process.env.QUIMIK_APP_PATH, 'utf8') : leerApp();
 const chemSource = fs.readFileSync(path.join(root, 'ChemEngine.js'), 'utf8');
 
 // Ejecuta los archivos reales sin iniciar App.init(), abrir una ventana ni usar una BD real.

@@ -95,7 +95,8 @@ QUIMI-K/
 │
 ├── index.html                                 # Interfaz web principal del demo
 ├── style.css                                  # Hoja de estilos principal
-├── app.js                                     # Controlador principal de UI, roles y flujos del demo
+├── app.js                                     # Núcleo: estado, arranque, diálogos y navegación
+├── js/                                        # Módulos: auth, salones, evaluaciones, laboratorio, quimi, visor3d, etc.
 ├── ChemEngine.js                              # Motor químico avanzado de sustancias y reacciones
 ├── simulation_canvas.js                       # Renderizado 2D interactivo del laboratorio en Canvas
 ├── reaction_engine.js                         # Motor de enlace químico (ΔEN Pauling) y reacciones curadas

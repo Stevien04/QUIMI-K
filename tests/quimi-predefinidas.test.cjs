@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
+const { leerApp } = require('./cargar-app.cjs');
 
 const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -35,7 +36,8 @@ function setup() {
   });
   for (const file of ['ChemEngine.js', 'reaction_engine.js', 'app.js']) {
     const expose = file === 'app.js' ? '\nglobalThis.app = App;' : '';
-    vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8') + expose, context, { filename: file });
+    const source = file === 'app.js' ? leerApp() : fs.readFileSync(path.join(root, file), 'utf8');
+    vm.runInContext(source + expose, context, { filename: file });
   }
   const app = context.app;
   app.showToast = message => notices.push(message);

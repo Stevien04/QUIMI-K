@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
+const { leerApp } = require('./cargar-app.cjs');
 
 function setup() {
   const elements = new Map([
@@ -21,7 +22,8 @@ function setup() {
   });
   for (const file of ['ChemEngine.js', 'simulation_canvas.js', 'app.js']) {
     const expose = file === 'app.js' ? '\nglobalThis.app = App;' : '';
-    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8') + expose, context, { filename: file });
+    const source = file === 'app.js' ? leerApp() : fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    vm.runInContext(source + expose, context, { filename: file });
   }
   const bench = new context.window.SimulationCanvas.InteractiveLabBench('bench', 'meniscus', 'graph');
   const app = context.app;

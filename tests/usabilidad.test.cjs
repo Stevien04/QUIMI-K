@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
+const { leerApp } = require('./cargar-app.cjs');
 
 function setup() {
   const elements = new Map();
@@ -29,7 +30,8 @@ function setup() {
   doc.querySelector = () => navigation;
   const context = vm.createContext({ document: doc, window: {}, console });
   for (const file of ['ChemEngine.js','app.js']) {
-    vm.runInContext(fs.readFileSync(path.join(__dirname,'..',file),'utf8') + (file === 'app.js' ? '\nglobalThis.app = App;' : ''), context, { filename: file });
+    const source = file === 'app.js' ? leerApp() : fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+    vm.runInContext(source + (file === 'app.js' ? '\nglobalThis.app = App;' : ''), context, { filename: file });
   }
   return { app: context.app, engine: context.window.ChemEngine, elements, doc, opener, navigation };
 }

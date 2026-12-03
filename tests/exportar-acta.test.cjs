@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
+const { leerApp } = require('./cargar-app.cjs');
 
 function setup() {
   const elements = new Map();
@@ -25,7 +26,7 @@ function setup() {
     setTimeout(callback) { callback(); }
   };
   vm.createContext(context);
-  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8') + '\nglobalThis.app = App;', context);
+  vm.runInContext(leerApp() + '\nglobalThis.app = App;', context);
   const app = context.app;
   app.state.currentUser = { role: 'teacher' };
   app.classrooms = [{ id: '4A', name: '4to Año "A"', students: [
