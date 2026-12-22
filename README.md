@@ -2,7 +2,7 @@
 
 **Prototipo Interactivo & Arquitectura Hexagonal (SimuLab)**  
 *Institución Educativa Alexander Fleming — Tacna, Perú (2026)*  
-*Curso:* Gestión de Proyecto de TI  
+
 
 ---
 
